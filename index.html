@@ -1,0 +1,19 @@
+<!doctype html>
+<html lang="en-GB"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Loan Interest Calculator</title>
+<style>body{font-family:system-ui,Arial,sans-serif;background:#fff7ed;color:#231;margin:0;display:grid;place-items:center;min-height:100vh;padding:20px;box-sizing:border-box}main{background:#fff;max-width:520px;width:100%;padding:28px;border-radius:18px;box-shadow:0 12px 35px rgba(120,60,0,.15)}h1{margin-top:0;color:#c2410c}label{display:block;margin:16px 0 6px;font-weight:650;color:#123}input,button{width:100%;padding:12px;border:1px solid #f0c9a8;border-radius:10px;font-size:1rem;box-sizing:border-box}button{background:#ea580c;color:#fff;border:0;margin-top:20px;cursor:pointer;font-weight:700}#result{background:#ffedd5;color:#123;border-radius:12px;padding:16px;margin-top:20px;line-height:1.6}small{color:#456}</style></head>
+<body><main>
+<h1>🏦 Loan Interest Calculator</h1><p>Estimate monthly payments, total interest and total repayment for a fixed-rate loan.</p>
+<label for="amount">Loan amount</label><input id="amount" type="number" min="1" value="10000">
+<label for="rate">Annual interest rate (%)</label><input id="rate" type="number" min="0" step="0.1" value="8">
+<label for="years">Term (years)</label><input id="years" type="number" min="1" max="50" value="5">
+<button id="calc" type="button">Calculate payments</button><div id="result" aria-live="polite"></div>
+<p><small>An estimate only. Fees, insurance and changing rates are not included.</small></p>
+</main><script>
+const $=id=>document.getElementById(id),fmt=n=>n.toLocaleString('en-GB',{maximumFractionDigits:2,minimumFractionDigits:2});
+function calc(){const p=Number($('amount').value),r=Number($('rate').value)/1200,n=Number($('years').value)*12;
+if(!p||p<=0||r<0||!n||n<=0){$('result').textContent='Please enter valid loan details.';return;}
+const monthly=r===0?p/n:p*r/(1-Math.pow(1+r,-n)),total=monthly*n;
+$('result').innerHTML='<strong>Monthly payment: '+fmt(monthly)+'</strong><br>Total repayment: '+fmt(total)+'<br>Total interest: '+fmt(total-p);}
+$('calc').addEventListener('click',calc);calc();
+</script></body></html>
